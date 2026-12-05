@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "mock": false,
+  "index_path": null,
+  "model_paths": null,
+  "rembg_model": "checkpoints/rembg/u2netp.onnx",
+  "sd_dir": null,
+  "sd_revision": null,
+  "ip_dir": null,
+  "ip_revision": null,
+  "reference_validation": null,
+  "output_dir": "results/demo/outputs",
+  "upload_dir": ".cache/gradio-demo"
+}

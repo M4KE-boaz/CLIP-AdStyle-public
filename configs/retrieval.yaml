@@ -1,0 +1,17 @@
+schema_version: '1.0.0'
+enabled: false
+allow_download: false
+model_id: openai/clip-vit-base-patch32
+backend: numpy
+normalize: true
+top_k: 5
+gallery_role: evaluation
+gallery_split: test
+index_path: indexes/evaluation
+sorting: score_desc_image_id_asc
+human_query_count: 50
+relevance_grades: [0, 1, 2]
+bootstrap_iterations: 2000
+seed: 42
+unjudged_policy: zero_contribution_with_coverage
+zero_idcg_policy: null_excluded_from_macro

@@ -1,0 +1,1 @@
+"""Versioned NumPy gallery retrieval."""

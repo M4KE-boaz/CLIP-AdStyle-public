@@ -1,0 +1,16 @@
+schema_version: '1.0.0'
+mode: CPU_MOCK
+allow_download: false
+image_zips: []
+mask_zips: []
+metadata_path: null
+metadata_format: null
+candidate_archives: [imgs_4, imgs_9]
+candidate_count: 12658
+data_schema_version: '2.0.0'
+mask_polarity: unknown
+preprocessing: full_image
+phash_threshold: 4
+split_ratios: [0.8, 0.1, 0.1]
+seed: 42
+allow_mock_training: false

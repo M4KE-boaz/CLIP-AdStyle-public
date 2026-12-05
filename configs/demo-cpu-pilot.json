@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "mock": false,
+  "index_path": "indexes/qwen-pilot-001-lora126-test",
+  "model_paths": {
+    "base_model_id": "openai/clip-vit-base-patch32",
+    "base_model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "processor_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "local_base_dir": "checkpoints/clip-vit-base-patch32",
+    "adapter_path": "results/clip/qwen-main-pilot-001/checkpoint-000126/adapter",
+    "adapter_sha256": "14f4ef73304bc71b92de484a400d17b53dec234defcbe3ead48e914e3db833ea",
+    "is_mock": false
+  },
+  "rembg_model": "checkpoints/rembg/u2netp.onnx",
+  "sd_dir": null,
+  "sd_revision": null,
+  "ip_dir": null,
+  "ip_revision": null,
+  "reference_validation": null,
+  "output_dir": "results/demo/outputs-cpu",
+  "upload_dir": ".cache/gradio-demo"
+}

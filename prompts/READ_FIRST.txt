@@ -1,0 +1,7 @@
+Codex AdStyle prompts (6 stages)
+Run in same repository in numerical order: 00 -> 01 -> 02 -> 03 -> 04 -> 05.
+00 creates AGENTS.md, PLANS.md, and .agents/skills/*/SKILL.md.
+Heavy GPU computation, large downloads, and cloud spending require separate explicit approval.
+Do not confuse CPU mock tests with real model training or real generation.
+
+Full annotated version: Codex_CLIP_AdStyle_Project_Master_Prompts.md

@@ -1,0 +1,37 @@
+이번 턴은 광고 생성 모듈의 조기 기술검증에 집중하라. CLIP 학습이나 전체 데이터 캡셔닝을 실행하지 마라.
+
+`AGENTS.md`, `PLANS.md`, `docs/ARCHITECTURE.md`, `docs/COST_AND_RISKS.md`를 필요한 범위만 참고하고 Codex Skill `reference-ad-generation`을 적용하라. 목표는 `rembg → 캔버스/마스크 → SD1.5 inpainting → (가능하면) SD1.5 호환 IP-Adapter → 원본 제품 픽셀 합성`의 **실제 사용 가능한 최소 파이프라인**이다.
+
+[구현]
+- `src/adstyle/generation/masks.py`: 사용자 입력 이미지로부터 제품 alpha와 이진 foreground mask를 얻고, 이를 SD inpainting mask로 변환하는 모듈. Diffusers 기본 규칙 '흰색 mask=재생성, 검정색 mask=유지'를 버전별로 검증하고 테스트로 고정. rembg 실패 시 명시적 오류 또는 사용자가 올린 마스크 사용.
+- `src/adstyle/generation/composite.py`: 512x512 캔버스에 제품을 비율 유지하여 배치하고 배경만 새로 생성하도록 준비, 마지막에 **원본 제품 픽셀(변형 최소화)**을 alpha composite. 외곽 feathering, 제품 그림자와 배경 접촉, crop/out-of-bounds 처리.
+- `src/adstyle/generation/sd_inpaint.py`: `stable-diffusion-v1-5/stable-diffusion-inpainting` 경로를 기본값으로 쓰는 Diffusers pipeline 래퍼. prompt, negative_prompt, seed, width/height, steps, guidance, dtype/device, output metadata.
+- `src/adstyle/generation/ip_adapter.py`: **실제 사용하는 SD1.5/파이프라인에 호환되는 IP-Adapter checkpoint와 image_encoder**를 문서 확인 후 로드하고, `ip_adapter_image`에 검색된 **원본 참조 이미지 파일**을 전달. CLIP 검색 벡터를 넣는 코드를 작성하면 실패로 본다. `ip_adapter_scale`을 노출한다.
+- `src/adstyle/generation/pipeline.py`: text-only / reference-conditioned 비교를 동일 입력으로 실행할 API. 모델을 매 호출마다 로딩하지 않도록 lazy load/cache. GPU 단계와 CPU 이미지 가공을 분리.
+- `scripts/generation_smoke.py`: 합성 테스트 이미지 + 예시 허가된 제품 이미지 1장으로 각각 CPU geometry tests, 실제 모델 smoke (GPU 승인 시)를 실행.
+- `docs/GENERATION_COMPATIBILITY.md`: Diffusers/Transformers/Torch 버전, SD 체크포인트, IP-Adapter weight, image encoder, mask 규칙, dtype/device, VRAM, 실제 확인한 호환 여부와 구체적인 장애.
+
+[비교 실험]
+A. text-only SD1.5 inpaint (IP-Adapter 없음).
+B. 선택 참조 이미지 1장 + SD1.5 IP-Adapter inpaint.
+C. 선택적으로 BG60K product mask로 reference의 제품 영역을 가려 content leakage 감소 시도(기본 필수 아님).
+기본 실험은 동일 제품·seed·프롬프트·steps 등 생성 조건을 통제한다. 스타일과 함께 원치 않는 reference 제품이 복사되는지 기록한다.
+
+[하드 제약]
+- Mac M1은 이미지 처리와 CPU geometry test가 기본. NVIDIA 24GB GPU에서 실모델 테스트.
+- GPU 확보/유료 테스트는 내가 허가하기 전에는 수행하지 말고 `--dry-run`과 검사 코드까지만 실행해라.
+- 공식 문서에 없거나 API 시그니처가 바뀌었으면 무작정 오래된 예제 코드를 복사하지 말고 설치 버전에서 검증하라.
+- IP-Adapter 결합이 실제로 실패하면 '성공'으로 기록하지 말고 오류/VRAM/충돌 버전을 남긴다. fallback은 text-only를 명시적으로 사용하는 기능 플래그이지 숨겨진 성공 대체물이 아니다.
+- SD 모델과 IP-Adapter 모델을 학습시키지 말라. 대형 모델/가중치 다운로드는 승인 필요.
+
+[테스트]
+- mock diffusion backend로 입력·mask·seed·결과 크기·파일 저장·composite 코드 전체 테스트.
+- mask inversion, 제품 복원 픽셀 차이, RGBA/EXIF orientation, transparent border, fallback flag, mismatched dimensions를 pytest로 검증.
+- 가능하다면 `scripts/generation_smoke.py --dry-run`을 실제 실행하고 리포트를 남겨라.
+- GPU 사용 승인된 상태에서만 real model smoke 1개 실행. 실행 시간과 peak VRAM 기록. 성공했을 때에만 Go 판정.
+
+[완료 조건]
+- `text-only`, `IP-Adapter+inpaint`, `original-product compositing`이 서로 분리된 인터페이스를 갖는다.
+- 기술검증 결과를 GO / NO-GO / NOT_TESTED 셋 중 하나로 정확하게 기록한다.
+- 실패 시 다음 구현에서 검증된 text-only 생성으로 낮추는 명확한 선택지를 남긴다.
+- 끝나면 더 큰 GPU 작업을 자동 진행하지 않는다.

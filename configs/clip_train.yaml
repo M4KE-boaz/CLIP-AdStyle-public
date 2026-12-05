@@ -1,0 +1,31 @@
+schema_version: '1.0.0'
+enabled: false
+allow_download: false
+model_id: openai/clip-vit-base-patch32
+model_revision: null
+device: cpu
+text_encoder_frozen: true
+base_weights_frozen: true
+lora_scope: vision_attention
+lora_targets: [q_proj, v_proj]
+loss: symmetric_infonce
+false_negative_policy: baseline
+seed: 42
+mode: cpu_mock
+precision: fp32
+batch_size: 8
+gradient_accumulation: 1
+learning_rate: 0.0001
+weight_decay: 0.01
+temperature: 0.07
+lora_rank: 4
+lora_alpha: 8
+epochs: 3
+max_steps: 100
+patience: 2
+min_delta: 0.0
+max_grad_norm: 1.0
+gpu_approved: false
+pilot_min_rows: 1500
+pilot_max_rows: 3000  # default real-data cap; full-train runs raise it explicitly via --max-train-rows (ADR-024)
+# Documented defaults. CLI flags/TrainConfig are the execution source of truth.

@@ -1,0 +1,37 @@
+이제 기존 세 파이프라인을 **로컬 시연 가능한 하나의 사용자 워크플로**로 연결하라. 이번 단계는 통합 및 UI 작업이며 학습 파이프라인을 임의로 재설계하거나 학습을 다시 돌리는 단계가 아니다. `AGENTS.md`, `PLANS.md`, `docs/ARCHITECTURE.md`, `docs/DATA_CONTRACT.md`의 실제 구현 상태를 조사하고 필요한 skill을 적절히 호출하라.
+
+[사용자 스토리]
+사용자가 Gradio 앱을 열어 (1) 단일 제품 사진(파일 업로드), (2) 스타일 문장(영어 기준; 한국어는 번역/지원 범위가 확인됐을 때만 지원)을 입력한다. 시스템은 학습된 CLIP으로 BG60K gallery 검색 Top-5 광고 이미지와 유사도 점수를 보여 준다. 사용자는 검색 결과 1장을 선택하거나 기본 Top-1을 사용한다. rembg로 제품을 분리하고 SD1.5 Inpainting + IP-Adapter에 선택된 **실제 레퍼런스 사진**을 전달해 배경을 생성한다. 마지막에 원본 제품을 합성해 결과와 원본/마스크/선택 레퍼런스를 비교 표시한다.
+
+[명시적 인터페이스]
+- `retrieve_styles(style_query: str, top_k: int, index_path: Path, model_paths: ...) -> list[SearchResult]`
+- `prepare_product(product_image: PIL.Image, canvas_config: ...) -> ProductCanvas` (RGB canvas, RGBA foreground, keep/generated masks, placement)
+- `generate_ad(product_canvas: ProductCanvas, reference_image: PIL.Image | None, style_query: str, generation_options: ...) -> GenerationResult` (result image, metadata, status)
+- `app.py`: Gradio UI. 내부에서는 서비스 함수 호출만 하며 학습 코드에 직접 의존하지 않음.
+- 위 타입/함수명을 구현 상태에 맞게 약간 조정할 수 있으나, 변경하면 문서와 테스트 모두 갱신.
+
+[필수 UI]
+- 제품 사진 업로드, 스타일 텍스트 입력, Top-5 이미지 썸네일과 점수, 1장 선택, 생성 옵션(steps/seed/adapter_scale/제품 크기/위치 최소 범위).
+- 검색만 실행 버튼과 생성 실행 버튼 **분리**. 사용자가 매 검색마다 SD를 돌리지 않게 한다.
+- 생성 옵션: text-only baseline과 reference-conditioned 선택 (실제 조건부 경로가 성공적으로 확인됐을 때만 활성화).
+- 원본/레퍼런스/추출 제품/생성 결과 미리보기, 결과 이미지 저장, 메타데이터 JSON 저장.
+- 모델·인덱스·이미지 파일이 없으면 사용자에게 '설치/데이터 미준비'를 명시하고 크래시 대신 안내. 다만 **가짜 AI 결과 이미지를 성공 결과처럼 보여주면 안 됨**. 개발 mock은 명백하게 MOCK 배지/텍스트로 구분.
+- 모델 지연 로딩, 검색 모델과 SD 모델 메모리 수명 관리, 파일 경로 안정성, 입력 이미지 크기 제한과 악성 경로 취급 회피.
+- 로컬 Mac에서 CPU/mock 기반 UI를 시연할 수 있고, GPU가 연결된 환경에서 실생성 경로를 선택할 수 있어야 한다.
+
+[생성 품질/보존]
+- 검색된 이미지의 제품 내용이 최종 결과로 누출될 수 있다는 것을 기본 리스크로 표시.
+- Stable Diffusion 결과에 사용자 제품 픽셀이 덮어씌워지지 않도록 masked background + original foreground alpha composite 적용.
+- 원본 제품 외형을 보존하는 것과 현실적인 접촉 그림자/조명 일치가 별개라는 점을 README에 명시.
+- GPU 메모리 부족/adapter 버전 충돌 발생 시 text-only fallback은 사용자 UI에서 표시해야 하며 평가에서는 다른 실험군으로 기록.
+
+[통합 테스트]
+- mock components로 Upload -> Search Top-5 -> Select -> Generate -> Composite -> Save 시나리오를 실제 실행.
+- 실모델 테스트는 승인받은 GPU/모델 가중치가 준비된 경우에만 수행.
+- Top-5가 gallery에 실제로 존재하는 파일을 가리키는지 확인. CLIP index/adapter revision mismatch를 감지.
+- 마스크 product preservation 픽셀 검증, seed와 설정 재현성, 에러 메시지, 빈 질의, RGB/RGBA, 이미지 비율 테스트.
+- `scripts/demo_smoke.py` 및 README에 실행 명령 제공.
+- 네 담당자가 별도 브랜치/모듈에서 작업한 코드를 정리하는 상황을 가정해 public API와 config 경계를 명확히 해 달라.
+
+[결과 보고]
+실제 실행한 smoke 테스트/스냅샷 경로, 통합에 필요한 데이터·모델 목록, 현재 기능별 REAL/CPU_MOCK/BLOCKED 상태를 명시. 채팅 설명만으로 끝내지 말고 앱 코드·테스트·문서 실제 수정 후 종료하라.

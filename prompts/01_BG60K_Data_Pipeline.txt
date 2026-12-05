@@ -1,0 +1,54 @@
+이제 우리 CLIP 광고 스타일 검색 프로젝트의 **데이터 파이프라인을 실제로 구현**하라. `AGENTS.md`, `GOALS.md`, `PLANS.md`, `docs/DATA_CONTRACT.md`, `docs/ARCHITECTURE.md`를 이 작업에 필요한 범위만 읽고, Codex Skill `bg60k-data-pipeline`을 사용하라. 이전 파일을 무조건 다시 쓰지 말고 계약을 지켜라.
+
+[범위와 목표]
+- 입력: BG60K image ZIP, 선택적 mask ZIP, `bg60k_info.txt` (사용자가 실제 파일을 준비했을 때 사용).
+- 출력: 검증된 manifest, 스타일 captions JSONL, 품질 보고서, near-duplicate group 기반 train/val/test JSONL.
+- 아직 실물 ZIP이 없다면 **합성 테스트 fixture**를 생성해 CPU 파이프라인을 완성하고, 실물 실행은 명시적으로 BLOCKED 상태로 둔다.
+- 12,600장은 이미지 ZIP 0+8의 후보 추정치다. ZIP별 ID 구간을 가정하거나 존재하지 않는 데이터를 만들어 실물 테스트에 사용하지 말라.
+
+[구현할 Python 모듈/CLI]
+1. `src/adstyle/data/inspect_archives.py` + `scripts/inspect_bg60k.py`
+   - ZIP 중앙 디렉터리의 경로·파일명·중복 ID·PNG 개수·압축 손상(가능할 경우)을 검사.
+   - 입력 경로는 CLI 옵션/환경변수/설정으로 받으며 하드코딩 금지.
+   - 원본 파일을 수정하지 않고 HTML이 아닌 JSON/CSV+콘솔 요약을 생성.
+   - 이미지 ID를 `bg60k/<stem>`으로 namespace 지정하여 BG1K 번호와 충돌 방지.
+   - ZIP 0/8이 실제 어떤 번호 영역인지는 검사 결과로만 기록.
+2. `src/adstyle/data/build_manifest.py` + `scripts/build_manifest.py`
+   - 메타데이터의 실제 포맷을 **샘플 검토한 후** 파서 작성.
+   - `dataset_id, image_id, image_path, mask_path?, category?, zip_source, width, height, sha256, phash, duplicate_group_id, status, exclusion_reason` 필드.
+   - 손상·0픽셀·극단적 크기 등 실질 문제를 기록. 개인정보/라이선스 이슈 있는 이미지는 제외 가능하게 플래그.
+   - `sha256` 동일 이미지 중복 및 pHash near-duplicate 후보 클러스터. pHash만으로 무조건 삭제하지 말라. 그룹 분할과 누수 방지가 목적.
+   - ZIP 내부 경로 및 압축 해제 경로 모두 지원할지 계약으로 결정하고 명시. 필요한 경우 ZIP 안전 추출(경로 traversal 방지) 구현.
+3. `src/adstyle/data/masks.py` + `scripts/audit_masks.py`
+   - 마스크 없는 이미지가 있어도 안전하게 상태 표시.
+   - 실제 마스크 극성(제품=흰색/검정색)은 미리 단정하지 않고 이미지+mask 오버레이 30~50개를 저장하여 사람이 확인할 수 있게 한다.
+   - 마스크 리사이즈는 nearest neighbor, 합성용 alpha와 이진 학습 마스크 분리.
+   - 배경만 보려는 image preprocessing은 **선택적 실험 옵션**으로 두고 full-image를 기본 대조군으로 보존.
+4. `src/adstyle/caption/schema.py`, `qwen_captioner.py`, `validate.py`, `scripts/generate_captions.py`
+   - frozen `Qwen/Qwen3-VL-4B-Instruct`를 지원하되 설치된 Transformers 모델 API 및 최소 버전의 호환성을 **실제 사용 가능한 문서/버전에 따라 확인**하라. 검증할 수 없으면 실행을 보류하고 명시.
+   - 각 이미지에서 foreground 제품 identity나 category를 스타일 캡션의 주 내용으로 쓰지 말고 `palette`, `lighting`, `setting`, `background_material`, `composition`, `mood`, `style_caption_en` 필드를 생성한다.
+   - 잘 보이지 않는 특징은 `unknown`; 근거 없는 자세한 스타일 환각 금지. 캡션은 영어로, 스타일 질의도 우선 영어 기준. 한국어 입력은 별도 번역 경로/품질 검증 전까지 동일 성능을 약속하지 말라.
+   - JSON 스키마 및 타입 검증, 배치 실패와 재시도, 오류 log, `image_id` 키로 중복 처리 방지, **resume / skip-existing / incremental append**를 구현.
+   - `model_id`, `model_revision`, `caption_prompt_version`, `timestamp`, `schema_version`, `status`, `error_reason` 등의 provenance 기록.
+   - `--dry-run`이나 `--mock-captioner` (CPU) 지원. Mock이 real output과 뒤섞이지 않도록 레코드 필드에 표기하고 train에 기본 제외.
+   - 샘플 50~100장 파일럿 모드, 사람 QC 200~300장 검수 샘플 및 보고서. **대량 12K 자동 생성은 허가 받기 전 실행 금지.**
+5. `src/adstyle/data/split.py` + `scripts/make_splits.py`
+   - SHA/pHash/광고 시리즈 유사도 그룹 단위 train/val/test (예: 80/10/10, 실제 그룹 크기 영향 설명).
+   - 같은 duplicate_group_id가 split을 가로지르지 않도록 검증. 정렬, seed, stratification 가능 여부, 범주 분포 기록.
+   - 학습 이미지/caption 쌍은 schema-valid + real-caption + 파일 존재 조건을 만족해야 함.
+   - CLIPScore를 자동 정답 검사/데이터 삭제 기준으로 사용하는 것은 금지(평가의 순환성).
+
+[테스트 우선 / 검증]
+- `pytest` 기반 합성 이미지/마스크/가짜 ZIP/메타데이터 fixture 생성. 모델 다운로드나 CUDA 없이 CPU에서 통과해야 한다.
+- 누락 메타데이터, PNG 비이미지, 손상 ZIP, 동일 ID 다른 경로, ZIP 경로 traversal, 마스크 반전, 흑백 모드, 이미지 크기 불일치, 재시작 중복 생성, 중복 그룹 누수, malformed JSON, 빈 캡션을 검사.
+- 정상 fixture 30~50장으로 `inspect -> manifest -> mock caption -> validate -> grouped split` 명령을 실제 실행해 결과 파일과 row-count/log 출력. 테스트 과정에서도 mock은 mock으로 식별돼야 한다.
+- 소규모 사람 검수 결과를 CSV로 기록하는 annotation template도 생성(이미지 ID, 판단, 오류 유형, 메모).
+- `pyproject.toml` 또는 lock/constraints에 버전 호환성을 고정하되, Mac M1과 CUDA 의존성이 다른 점을 문서화. 프로젝트 전체를 불필요하게 최신 버전으로 업데이트하지 않는다.
+- 데이터/모델 사용 라이선스와 다운로드 위치를 확인하고 실제 데이터 재배포 기능을 만들지 말라.
+
+[완료 정의]
+- 실물 데이터 부재 시 'CPU/mock 테스트 통과, 실제 BG60K/Qwen 처리 미검증'이라고 정확히 출력.
+- Python CLI 예시 5개, 생성 파일 예시 2개, 실측된 처리시간/메모리(측정했을 때만) 제공.
+- `PLANS.md`와 진행 로그에 완료/차단 사항을 갱신.
+- `git diff --check`, 관련 pytest 등 실제 실행 결과 기재.
+- GPU 호출·대형 다운로드·유료 실행은 아직 금지. 다음 Phase를 자동 시작하지 말 것.

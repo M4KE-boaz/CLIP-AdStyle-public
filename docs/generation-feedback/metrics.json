@@ -1,0 +1,1705 @@
+{
+  "status": "COMPLETED_WITH_BLOCKS",
+  "free_bytes_at_start": 4329766912,
+  "total_bytes": 76368510976,
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+  "cases": [
+    {
+      "product": "cosmetic",
+      "stage": 0,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.65,
+        "center_xy": [
+          0.5,
+          0.5
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Cosmetic product on a beige stone surface with warm natural window lighting",
+        "prompt": "Cosmetic product on a beige stone surface with warm natural window lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            183,
+            126,
+            277,
+            414
+          ],
+          "placed_size": [
+            109,
+            333
+          ],
+          "scale_xy": [
+            1.1595744680851063,
+            1.15625
+          ],
+          "offset_x": 202,
+          "offset_y": 90,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "0b834d5145b24ca9d3702fb1c96bd248989e267ea5aefe26d686edd4d25f2fe9",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.531063579954207,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 26136,
+        "wall_seconds": 5.811241352930665
+      }
+    },
+    {
+      "product": "cosmetic",
+      "stage": 1,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Cosmetic product on a beige stone surface with warm natural window lighting",
+        "prompt": "Cosmetic product on a beige stone surface with warm natural window lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            183,
+            126,
+            277,
+            414
+          ],
+          "placed_size": [
+            92,
+            282
+          ],
+          "scale_xy": [
+            0.9787234042553191,
+            0.9791666666666666
+          ],
+          "offset_x": 210,
+          "offset_y": 156,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "3830b5b8cf3852c525e5e3a5c20c842dd1fda6498002ff6cea38bc0047c60e7e",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1166828661225736,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 18701,
+        "wall_seconds": 1.119088909123093
+      }
+    },
+    {
+      "product": "cosmetic",
+      "stage": 2,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Cosmetic product on a beige stone surface with warm natural window lighting",
+        "prompt": "Cosmetic product on a beige stone surface with warm natural window lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            183,
+            126,
+            277,
+            414
+          ],
+          "placed_size": [
+            92,
+            282
+          ],
+          "scale_xy": [
+            0.9787234042553191,
+            0.9791666666666666
+          ],
+          "offset_x": 210,
+          "offset_y": 156,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "3830b5b8cf3852c525e5e3a5c20c842dd1fda6498002ff6cea38bc0047c60e7e",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1215027708094567,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 18701,
+        "wall_seconds": 1.1240683340001851
+      }
+    },
+    {
+      "product": "cosmetic",
+      "stage": 3,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 1.5
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Cosmetic product on a beige stone surface with warm natural window lighting",
+        "prompt": "Cosmetic product on a beige stone surface with warm natural window lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            183,
+            126,
+            277,
+            414
+          ],
+          "placed_size": [
+            92,
+            282
+          ],
+          "scale_xy": [
+            0.9787234042553191,
+            0.9791666666666666
+          ],
+          "offset_x": 210,
+          "offset_y": 156,
+          "feather_radius": 1.5,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "c08ee8a54e89077d4d19fdd917f310d7f3e2a2c661a53cddfd18dc3e422601ee",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1178182170260698,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 18701,
+        "wall_seconds": 1.1202315089758486
+      }
+    },
+    {
+      "product": "bag",
+      "stage": 0,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.65,
+        "center_xy": [
+          0.5,
+          0.5
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Sports bag on an outdoor stone platform with natural daylight",
+        "prompt": "Sports bag on an outdoor stone platform with natural daylight",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            500,
+            500
+          ],
+          "crop_box": [
+            52,
+            108,
+            448,
+            479
+          ],
+          "placed_size": [
+            333,
+            312
+          ],
+          "scale_xy": [
+            0.8409090909090909,
+            0.8409703504043127
+          ],
+          "offset_x": 90,
+          "offset_y": 100,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "14ebe645e45ce90cc39917251b63da77532f6d5d4e6c9487c0867eaeb4c11440",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1198623890522867,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 55245,
+        "wall_seconds": 1.1228127619251609
+      }
+    },
+    {
+      "product": "bag",
+      "stage": 1,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Sports bag on an outdoor stone platform with natural daylight",
+        "prompt": "Sports bag on an outdoor stone platform with natural daylight",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            500,
+            500
+          ],
+          "crop_box": [
+            52,
+            108,
+            448,
+            479
+          ],
+          "placed_size": [
+            282,
+            264
+          ],
+          "scale_xy": [
+            0.7121212121212122,
+            0.7115902964959568
+          ],
+          "offset_x": 115,
+          "offset_y": 165,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "41feb5fcda4feb6442cec8e5516cf730caede7602721dd997de884f131c1a2bc",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1159076150506735,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 39219,
+        "wall_seconds": 1.1185643679928035
+      }
+    },
+    {
+      "product": "bag",
+      "stage": 2,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Sports bag on an outdoor stone platform with natural daylight",
+        "prompt": "Sports bag on an outdoor stone platform with natural daylight, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            500,
+            500
+          ],
+          "crop_box": [
+            52,
+            108,
+            448,
+            479
+          ],
+          "placed_size": [
+            282,
+            264
+          ],
+          "scale_xy": [
+            0.7121212121212122,
+            0.7115902964959568
+          ],
+          "offset_x": 115,
+          "offset_y": 165,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "41feb5fcda4feb6442cec8e5516cf730caede7602721dd997de884f131c1a2bc",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1167416961397976,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 39219,
+        "wall_seconds": 1.119777618907392
+      }
+    },
+    {
+      "product": "bag",
+      "stage": 3,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 1.5
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Sports bag on an outdoor stone platform with natural daylight",
+        "prompt": "Sports bag on an outdoor stone platform with natural daylight, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            500,
+            500
+          ],
+          "crop_box": [
+            52,
+            108,
+            448,
+            479
+          ],
+          "placed_size": [
+            282,
+            264
+          ],
+          "scale_xy": [
+            0.7121212121212122,
+            0.7115902964959568
+          ],
+          "offset_x": 115,
+          "offset_y": 165,
+          "feather_radius": 1.5,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "9153ea1e92541b8731d0506eec2087ee0388c69f040fde39ad6259f075e3b129",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.118244918063283,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 39219,
+        "wall_seconds": 1.1209069699980319
+      }
+    },
+    {
+      "product": "cooker",
+      "stage": 0,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.65,
+        "center_xy": [
+          0.5,
+          0.5
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting",
+        "prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            499,
+            499
+          ],
+          "crop_box": [
+            68,
+            55,
+            429,
+            444
+          ],
+          "placed_size": [
+            309,
+            333
+          ],
+          "scale_xy": [
+            0.8559556786703602,
+            0.8560411311053985
+          ],
+          "offset_x": 102,
+          "offset_y": 90,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "35b2de784e1cdb400e65d188a35e3cb8fdc75b7b2b9fa7d4a0acb86e22eb145b",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1133298729546368,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 90389,
+        "wall_seconds": 1.1164821858983487
+      }
+    },
+    {
+      "product": "cooker",
+      "stage": 1,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting",
+        "prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            499,
+            499
+          ],
+          "crop_box": [
+            68,
+            55,
+            429,
+            444
+          ],
+          "placed_size": [
+            261,
+            282
+          ],
+          "scale_xy": [
+            0.7229916897506925,
+            0.7249357326478149
+          ],
+          "offset_x": 126,
+          "offset_y": 156,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "6415d1fbe3a9cfc23e367d11ad1856337bd6326c606bfe0b450d409b1d12c629",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1203836689237505,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 64475,
+        "wall_seconds": 1.123764273012057
+      }
+    },
+    {
+      "product": "cooker",
+      "stage": 2,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting",
+        "prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            499,
+            499
+          ],
+          "crop_box": [
+            68,
+            55,
+            429,
+            444
+          ],
+          "placed_size": [
+            261,
+            282
+          ],
+          "scale_xy": [
+            0.7229916897506925,
+            0.7249357326478149
+          ],
+          "offset_x": 126,
+          "offset_y": 156,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "6415d1fbe3a9cfc23e367d11ad1856337bd6326c606bfe0b450d409b1d12c629",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.120861979899928,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 64475,
+        "wall_seconds": 1.1239368128590286
+      }
+    },
+    {
+      "product": "cooker",
+      "stage": 3,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 1.5
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting",
+        "prompt": "Kitchen appliance on a clean kitchen counter with soft natural window lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            499,
+            499
+          ],
+          "crop_box": [
+            68,
+            55,
+            429,
+            444
+          ],
+          "placed_size": [
+            261,
+            282
+          ],
+          "scale_xy": [
+            0.7229916897506925,
+            0.7249357326478149
+          ],
+          "offset_x": 126,
+          "offset_y": 156,
+          "feather_radius": 1.5,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "6aa33669a6d5b2bdd797ea0a970fb951c90c29104929a493ae4d817ac6c4bdd7",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1213751810137182,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 64475,
+        "wall_seconds": 1.1244449040386826
+      }
+    },
+    {
+      "product": "boots",
+      "stage": 0,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.65,
+        "center_xy": [
+          0.5,
+          0.5
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Boots on a stone floor with soft natural outdoor lighting",
+        "prompt": "Boots on a stone floor with soft natural outdoor lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            57,
+            136,
+            399,
+            414
+          ],
+          "placed_size": [
+            333,
+            271
+          ],
+          "scale_xy": [
+            0.9736842105263158,
+            0.9748201438848921
+          ],
+          "offset_x": 90,
+          "offset_y": 120,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "aaebcec2e0b0d3a41fcc570f1d7cb7d0a71c9e4b21791a394111805949f55550",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.115964966127649,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 61006,
+        "wall_seconds": 1.1189848179928958
+      }
+    },
+    {
+      "product": "boots",
+      "stage": 1,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Boots on a stone floor with soft natural outdoor lighting",
+        "prompt": "Boots on a stone floor with soft natural outdoor lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            57,
+            136,
+            399,
+            414
+          ],
+          "placed_size": [
+            282,
+            229
+          ],
+          "scale_xy": [
+            0.8245614035087719,
+            0.8237410071942446
+          ],
+          "offset_x": 115,
+          "offset_y": 182,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "0cec3f5f2f0be3073bbd796ab0b476ce615fcf78628747ff6e8ece08e9ccf477",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1170801459811628,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 43454,
+        "wall_seconds": 1.1200692800339311
+      }
+    },
+    {
+      "product": "boots",
+      "stage": 2,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Boots on a stone floor with soft natural outdoor lighting",
+        "prompt": "Boots on a stone floor with soft natural outdoor lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            57,
+            136,
+            399,
+            414
+          ],
+          "placed_size": [
+            282,
+            229
+          ],
+          "scale_xy": [
+            0.8245614035087719,
+            0.8237410071942446
+          ],
+          "offset_x": 115,
+          "offset_y": 182,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "0cec3f5f2f0be3073bbd796ab0b476ce615fcf78628747ff6e8ece08e9ccf477",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1167653859592974,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 43454,
+        "wall_seconds": 1.1201474200934172
+      }
+    },
+    {
+      "product": "boots",
+      "stage": 3,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 1.5
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Boots on a stone floor with soft natural outdoor lighting",
+        "prompt": "Boots on a stone floor with soft natural outdoor lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            57,
+            136,
+            399,
+            414
+          ],
+          "placed_size": [
+            282,
+            229
+          ],
+          "scale_xy": [
+            0.8245614035087719,
+            0.8237410071942446
+          ],
+          "offset_x": 115,
+          "offset_y": 182,
+          "feather_radius": 1.5,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "47f0f57a9a4c5baa947e7676d8dc106104f38a95de6be54992ce2c2ad37d8fd3",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1192789878696203,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 43454,
+        "wall_seconds": 1.1220505819655955
+      }
+    },
+    {
+      "product": "tumbler",
+      "stage": 0,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.65,
+        "center_xy": [
+          0.5,
+          0.5
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Tumbler on a wooden table with soft natural outdoor lighting",
+        "prompt": "Tumbler on a wooden table with soft natural outdoor lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            123,
+            107,
+            369,
+            466
+          ],
+          "placed_size": [
+            228,
+            333
+          ],
+          "scale_xy": [
+            0.926829268292683,
+            0.9275766016713092
+          ],
+          "offset_x": 142,
+          "offset_y": 90,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "83e31d0ddd842f73bb78acd7786f27b497240594cf7d3b56a482f358a77f032d",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.116441055899486,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 46049,
+        "wall_seconds": 1.1193471290171146
+      }
+    },
+    {
+      "product": "tumbler",
+      "stage": 1,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Tumbler on a wooden table with soft natural outdoor lighting",
+        "prompt": "Tumbler on a wooden table with soft natural outdoor lighting",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": false
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            123,
+            107,
+            369,
+            466
+          ],
+          "placed_size": [
+            193,
+            282
+          ],
+          "scale_xy": [
+            0.7845528455284553,
+            0.7855153203342619
+          ],
+          "offset_x": 160,
+          "offset_y": 156,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "1e7ffa17affbac18c6140171451cc2a6fde98ca70ea50f6fdf242ec17e63dbee",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1168775360565633,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 32685,
+        "wall_seconds": 1.119883680017665
+      }
+    },
+    {
+      "product": "tumbler",
+      "stage": 2,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 0
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Tumbler on a wooden table with soft natural outdoor lighting",
+        "prompt": "Tumbler on a wooden table with soft natural outdoor lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            123,
+            107,
+            369,
+            466
+          ],
+          "placed_size": [
+            193,
+            282
+          ],
+          "scale_xy": [
+            0.7845528455284553,
+            0.7855153203342619
+          ],
+          "offset_x": 160,
+          "offset_y": 156,
+          "feather_radius": 0,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "1e7ffa17affbac18c6140171451cc2a6fde98ca70ea50f6fdf242ec17e63dbee",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.1173144369386137,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 32685,
+        "wall_seconds": 1.1206100699491799
+      }
+    },
+    {
+      "product": "tumbler",
+      "stage": 3,
+      "canvas_config": {
+        "width": 512,
+        "height": 512,
+        "product_scale": 0.55,
+        "center_xy": [
+          0.5,
+          0.58
+        ],
+        "feather_radius": 1.5
+      },
+      "status": "REAL",
+      "metadata": {
+        "schema_version": "1.0.0",
+        "is_mock": false,
+        "technical_status": "GO",
+        "requested_mode": "text_only",
+        "effective_mode": "text_only",
+        "fallback_reason": null,
+        "source_prompt": "Tumbler on a wooden table with soft natural outdoor lighting",
+        "prompt": "Tumbler on a wooden table with soft natural outdoor lighting, professional product photography, product placed on the surface, soft contact shadow, natural lighting, realistic, high detail",
+        "options": {
+          "mode": "text_only",
+          "seed": 42,
+          "steps": 20,
+          "guidance": 7.5,
+          "adapter_scale": 0.6,
+          "negative_prompt": "text, watermark, distorted product, blurry, deformed, low quality, extra objects, duplicate, floating, cartoon",
+          "device": "cuda",
+          "dtype": "float16",
+          "explicit_fallback": false,
+          "enhance_prompt": true
+        },
+        "placement": {
+          "source_size": [
+            456,
+            547
+          ],
+          "crop_box": [
+            123,
+            107,
+            369,
+            466
+          ],
+          "placed_size": [
+            193,
+            282
+          ],
+          "scale_xy": [
+            0.7845528455284553,
+            0.7855153203342619
+          ],
+          "offset_x": 160,
+          "offset_y": 156,
+          "feather_radius": 1.5,
+          "rembg_alpha_cleanup": null,
+          "preservation_basis": "placed foreground, not pre-resize source",
+          "shadows": "not synthesized by CPU geometry; contact/lighting require model and human QC"
+        },
+        "canvas_size": [
+          512,
+          512
+        ],
+        "alpha_source": "input_alpha",
+        "mask_convention": "white=regenerate; black=keep",
+        "product_pixels_sha256": "268673b593f66eeb06a5e88320c59e15bf6157be36f027de7067a0343b19cc5a",
+        "reference_pixels_sha256": null,
+        "content_leakage_review": "NOT_REVIEWED",
+        "naturalness_review": "NOT_REVIEWED",
+        "base_model_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "model_revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+        "local_model_index_sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+        "device": "cuda",
+        "dtype": "float16",
+        "load_count": 1,
+        "elapsed_seconds": 1.116221345961094,
+        "peak_vram_mb": 3248.59375,
+        "opaque_product_max_abs_diff": 0,
+        "opaque_product_pixel_count": 32685,
+        "wall_seconds": 1.1189394290558994
+      }
+    },
+    {
+      "mode": "reference",
+      "status": "BLOCKED",
+      "reason": "Available VRAM insufficient; existing other-project vLLM workload left running"
+    }
+  ],
+  "input_source": "org/add/evaluation-metrics eval/products; not original five feedback samples",
+  "allocator_limit_bytes": 3792896000,
+  "memory_after_close": [
+    4191289344,
+    76368510976
+  ],
+  "source_sha256": {
+    "gpu_five.py": "9b6bff5aca5af70beaf57b1e95d13c04d1421cd8b5cc7b2c125fe0623708943f",
+    "src/adstyle/generation/pipeline.py": "ac9bc1dadbaca25040c9c348397b59148cc3a05130205bb35150dbb2ed83c718",
+    "src/adstyle/generation/types.py": "9063d76635de72f572e2fb6fac64733fa379db61bda21a389c135b24609189d7"
+  }
+}

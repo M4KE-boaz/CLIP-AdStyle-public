@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "is_mock": false,
+  "status": "BLOCKED",
+  "reason": "Example only: no actual CLIP pilot or human relevance evaluation has run.",
+  "queries_sha256": null,
+  "labels_sha256": null,
+  "index_meta": {"base": null, "lora": null},
+  "real_training_status": "NOT_RUN",
+  "policy": {
+    "relevant_grade": 1,
+    "denominator": 5,
+    "gain": "2**grade-1",
+    "discount": "log2(rank+1)",
+    "idcg": "fixed judged pool only",
+    "unjudged": "zero contribution; coverage reported",
+    "zero_idcg": "null, excluded from nDCG macro"
+  },
+  "metrics": null,
+  "per_query": [],
+  "bootstrap": null,
+  "limitations": ["Template, not measured performance. Human-authored queries and independent 0/1/2 judgments required."]
+}

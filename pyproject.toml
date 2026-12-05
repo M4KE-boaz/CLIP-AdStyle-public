@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clip-adstyle"
+version = "0.0.1"
+description = "CLIP ad-style retrieval and product-preserving generation pipelines"
+requires-python = ">=3.11"
+dependencies = ["Pillow>=10,<14", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "PyYAML>=6,<7"]
+rembg-cpu = ["rembg[cpu]==2.0.87"]
+clip = ["torch==2.15.0", "transformers==4.57.6", "peft==0.21.2"]
+ui = ["gradio==6.17.3", "Pillow>=10,<13"]
+ui-test = ["playwright>=1.50,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "--basetemp=results/setup/pytest-tmp"

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "mock": false,
+  "rembg_model": "checkpoints/rembg/u2netp.onnx",
+  "sd_dir": null,
+  "sd_revision": null,
+  "ip_dir": null,
+  "ip_revision": null,
+  "reference_validation": null,
+  "output_dir": "results/demo/outputs-versions",
+  "upload_dir": ".cache/gradio-demo",
+  "search_versions": [
+    {
+      "name": "lora-60k",
+      "label": "LoRA · train 60k (기본, val 최고)",
+      "index_path": "indexes/versions/lora-60k-test",
+      "model_paths": {
+        "base_model_id": "openai/clip-vit-base-patch32",
+        "base_model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "processor_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "local_base_dir": "checkpoints/clip-vit-base-patch32",
+        "adapter_path": "results/clip/qwen-data-all/checkpoint-000938/adapter",
+        "adapter_sha256": "8b963f6d0fbfaf9d7143bc2e9f14075098bcb171d1e018df5fe5c9489547e01e",
+        "is_mock": false
+      }
+    },
+    {
+      "name": "lora-40k",
+      "label": "LoRA · train 40k",
+      "index_path": "indexes/versions/lora-40k-test",
+      "model_paths": {
+        "base_model_id": "openai/clip-vit-base-patch32",
+        "base_model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "processor_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "local_base_dir": "checkpoints/clip-vit-base-patch32",
+        "adapter_path": "results/clip/qwen-data-40k/checkpoint-001872/adapter",
+        "adapter_sha256": "9a44acc35605a8b4b205c8ce72ea6e05b320e5bd4bbf47e04cf3a6d2a23047ad",
+        "is_mock": false
+      }
+    },
+    {
+      "name": "lora-20k",
+      "label": "LoRA · train 20k",
+      "index_path": "indexes/versions/lora-20k-test",
+      "model_paths": {
+        "base_model_id": "openai/clip-vit-base-patch32",
+        "base_model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "processor_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "local_base_dir": "checkpoints/clip-vit-base-patch32",
+        "adapter_path": "results/clip/qwen-data-20k/checkpoint-000624/adapter",
+        "adapter_sha256": "9e887ae7e60732ed757f2bb1644d1c67b5555c67fd829c7ff420e57e1fe845d7",
+        "is_mock": false
+      }
+    },
+    {
+      "name": "lora-10k",
+      "label": "LoRA · train 10k (r16)",
+      "index_path": "indexes/versions/lora-10k-test",
+      "model_paths": {
+        "base_model_id": "openai/clip-vit-base-patch32",
+        "base_model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "processor_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "local_base_dir": "checkpoints/clip-vit-base-patch32",
+        "adapter_path": "results/clip/qwen-rank-r16/checkpoint-000474/adapter",
+        "adapter_sha256": "e125bb0fabf5e1845f38c5eca4cc70188bff2722c6d48dbd0239c8eaf2f85d8a",
+        "is_mock": false
+      }
+    },
+    {
+      "name": "base",
+      "label": "원본 CLIP · 학습 없음 (비교용)",
+      "index_path": "indexes/versions/base-test",
+      "model_paths": {
+        "base_model_id": "openai/clip-vit-base-patch32",
+        "base_model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "processor_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "local_base_dir": "checkpoints/clip-vit-base-patch32",
+        "adapter_path": null,
+        "adapter_sha256": null,
+        "is_mock": false
+      },
+      "baseline": true
+    }
+  ]
+}

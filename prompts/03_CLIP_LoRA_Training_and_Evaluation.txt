@@ -1,0 +1,47 @@
+Codex Skill `clip-lora-retrieval` 및 `retrieval-evaluation`을 사용하여 **CLIP fine-tuning·검색·평가** 파이프라인을 실제로 구현하라. `AGENTS.md`, `docs/DATA_CONTRACT.md`, `PLANS.md`의 기존 계약을 준수한다. 무엇보다 먼저 CPU/mocked data로 재현 가능한 테스트를 구축하고, NVIDIA GPU에서 실행할 학습 스크립트를 만들어라. **학습이 실제로 실행되지 않았다면 성공/성능 개선을 주장하지 마라.**
+
+[필수 아키텍처]
+- Base model: `openai/clip-vit-base-patch32` (CLIP Image Encoder + CLIP Text Encoder).
+- CLIP text encoder: frozen. 학습 중 gradient와 파라미터 업데이트가 없는지 테스트.
+- CLIP vision encoder: attention `q_proj`/`v_proj` 존재 여부와 정확한 내부 모듈명을 모델 객체에서 먼저 탐색; 존재하는 target에 PEFT LoRA 적용. `print_trainable_parameters`, gradient inspection, 실제 trainable 이름과 개수 기록. 어떤 경우에도 모델 이름을 미검증한 문자열을 추측해 LoRA를 적용하지 마라.
+- Pair: (advertisement image, Qwen-generated background-only English style caption).
+- Image/Text projected embeddings: 동일 CLIP 공간, L2-normalize한 512D(해당 체크포인트에서 실측 확인). Text tokenizer 77 token 제한을 처리(잘림 여부 로깅/캡션 길이 체크).
+- Loss: 우선 image↔text 대칭 InfoNCE/CLIP loss를 정확히 구현하되 **하나의 스타일 설명이 여러 이미지와 일치할 때 in-batch false negatives가 문제**임을 코드/문서로 표현. near-duplicate group, 동일/거의 동일한 캡션, 동일 스타일을 갖는 이미지에 대해 마스킹 또는 multi-positive contrastive loss를 별도 옵션으로 구현·테스트. multi-positive 라벨을 근거 없이 자동 진실로 취급하지 마라.
+- CPU smoke: 이미지 12~24장 fixture, trainable LoRA가 1 optimizer step 후 바뀌는지, frozen text가 그대로인지, gradient 유한한지, loss가 계산되는지. 수치 개선을 요구하지 말라.
+- Pilot 학습: 실제 valid train 데이터가 준비되고 GPU 승인된 경우에만 1.5K~3K 대상으로 소규모 실험. batch/gradient accumulation/precision/seed/early stop/checkpoint/resume 가능하게 구성. 한 번의 파일럿으로 12K 전체 학습을 자동 시작하지 않는다.
+
+[생성할 구현과 CLI]
+- `src/adstyle/clip/dataset.py` — manifest+caption+split을 조인하는 PyTorch Dataset/DataLoader, 이미지 전처리, malformed data handling.
+- `src/adstyle/clip/model.py` — base CLIP loading, freezing, LoRA injection, trainable parameter audit, load/save adapters.
+- `src/adstyle/clip/losses.py` — 정확한 대칭 CLIP loss, false-negative masking 및 선택적 multi-positive objective, shape/unit tests.
+- `src/adstyle/clip/trainer.py` 와 `scripts/train_clip_lora.py` — train loop, val monitoring, device CUDA/MPS/CPU의 지원 범위 명시, bf16/fp16 안전성, gradient scaler 필요 여부, checkpoint, resume, seed, structured logging, OOM 친화적 설정.
+- `src/adstyle/search/embed_gallery.py` 와 `scripts/build_gallery.py` — 학습한 adapter를 실제 vision encoder에 로드한 뒤 **gallery 전체를 새로 임베딩**, L2 normalization, float32 `.npy`, `index_meta.json` (base model revision, adapter hash, preprocessing, image_id mapping, embedding dim, gallery split) 기록.
+- `src/adstyle/search/retrieve.py` 와 `scripts/search_styles.py` — frozen CLIP text encoder로 query를 인코딩, 같은 모델 패밀리/processor, NumPy dot-product Top-k, tie-breaking deterministic, score+image_id+image_path 반환. **별도의 Vector DB 구축 금지**. query가 너무 길거나 이미지 경로가 없는 경우 명시적 오류.
+- `src/adstyle/evaluation/retrieval.py` 와 `scripts/evaluate_retrieval.py` — Top-5, P@5, nDCG@5; bootstrap CI는 가능할 때만. baseline/fine-tuned 결과 동일 gallery/query 조건 평가.
+- `scripts/make_eval_pool.py` — 사람 평가용 40~60개 스타일 질의 템플릿 및 base/LoRA pooled retrieval 후보 CSV. Query는 평가자가 **직접** 작성하고 relevance grade 0/1/2로 평가. pseudo-caption이나 같은 CLIP 모델 점수를 검색 정답이라고 사용하지 말라. Unjudged 결과/풀의 불완전성을 메트릭 리포트에 명시.
+- config 파일, seed/logs, `results/retrieval_metrics.json` 예시 schema, README 실행 명령.
+
+[평가의 엄격한 분리]
+- train/val/test는 near-duplicate group 누수가 없어야 한다.
+- Fine-tuning 성능 평가용 gallery는 학습 이미지와 분리된 held-out subset을 기본으로 한다. 사용자가 보는 데모 gallery는 그 이후 별도 생성할 수 있다.
+- 사람이 정의한 스타일 텍스트로 base CLIP vs LoRA CLIP 검색을 공정히 비교한다. 인간 relevance labels가 없으면 P@5/nDCG@5 '측정 완료'라고 주장하지 않는다.
+- style-only retrieval이 category/제품 identity 편향을 재현할 위험이 있으므로, 일부 질의를 제품 종류가 다른 이미지에도 적용하는 category-cross retrieval 샘플 평가를 포함.
+- 제품 분류 유사도 증가를 '광고 스타일 검색 성공'으로 잘못 발표하지 않는다.
+- 모든 비교에서 gallery 구성, query, tokenizer, retrieval sorting, preprocess 동일하게 맞춘다.
+
+[테스트]
+1. text encoder와 CLIP base weights 동결(허용된 LoRA 제외).
+2. LoRA target 발견 실패 시 silent no-op 없이 명시적 실패.
+3. Contrastive logits shape, positive labels, multi-positive edge cases, repeated caption, empty batch, no NaN.
+4. `image_embedding`과 `query_embedding` 차원 일치 및 L2 norm.
+5. `.npy` row와 metadata image_ids의 순서 일치, 잘못된 checkpoint/index 버전 감지.
+6. handcrafted toy 4-vector 예제로 코사인 Top-k ranking의 수치 검증.
+7. handcrafted relevance grades로 P@5/nDCG@5를 손계산 기대값과 비교.
+8. group split leakage 및 duplicate queries/ratings 검증.
+9. CPU smoke suite를 GPU·실데이터 없이 실제 실행.
+
+[산출물과 종료]
+- CPU에서 실행 가능한 synthetic end-to-end `small fixture -> single training step -> index -> retrieval -> toy evaluation`을 테스트한다.
+- Real train/metrics는 사용자 승인/실제 데이터/사람 라벨/GPU가 있을 때만 수행.
+- optimizer 설정, 파라미터 수, checkpoint 경로, 예상 메모리 위험과 실측값(실행한 경우)을 문서화.
+- `PLANS.md`/의사결정 로그 갱신 후 이번 단계에서 종료.

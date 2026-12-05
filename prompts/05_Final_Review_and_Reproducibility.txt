@@ -1,0 +1,43 @@
+이 프로젝트를 4주 미니프로젝트 제출/시연 관점에서 **독립적인 코드 리뷰와 재현성 검증**으로 마무리하라. 지금까지 만든 기존 코드를 전제로 결함·데이터 누수·허위 완료 표시·모델 연결 오류를 먼저 찾고 심각도 순으로 수정하라.
+
+[행동]
+- `AGENTS.md`, `GOALS.md`, `PLANS.md`, 실제 코드와 테스트, 각 Skill의 해당 지침을 필요한 만큼 읽는다.
+- Multi-Agent/subagents가 지원되면 읽기 중심의 3개 독립 검토를 맡긴다: A 데이터 누수/캡션 신뢰성, B CLIP frozen/LoRA/검색 평가, C SD/IP-Adapter/mask/원본 제품 보존. 동일 파일 동시 수정을 금지하고 최종 메인 에이전트가 리뷰를 병합하고 우선순위대로 수정한다. 미지원이면 단일 에이전트가 순차 검토.
+- 실제 문제가 없는 것은 문제라고 만들지 말고, 테스트를 실행하지 않았으면 PASS라고 쓰지 말라.
+
+[필수 평가 설계]
+Retrieval:
+- Base CLIP와 LoRA CLIP을 **동일한 held-out gallery와 동일한 human-authored queries**로 평가.
+- P@5, nDCG@5 및 제품 카테고리 편향 사례 보고. 미평가 문서·부족한 relevance pool은 명시적으로 limitation으로 표기.
+- Python/NumPy float32 normalized embeddings, index/checkpoint version integrity, duplicate-group split leak 재확인.
+Generation:
+- G0: no retrieval, text-only SD1.5 Inpainting.
+- G1: Base CLIP retrieval + 선택된 광고 이미지 + IP-Adapter Inpainting.
+- G2: LoRA CLIP retrieval + 선택된 광고 이미지 + IP-Adapter Inpainting.
+- reference route 실패 시 G1/G2를 '실험 성공'으로 둔갑시키지 말고 수행 불가 표시.
+- 동일한 제품 사진/스타일 문장/seed/해상도/추론 steps/기타 하이퍼파라미터 통제.
+- 여력이 될 경우 10~15개 제품 × 2개 스타일 요청 × 3 조건 (~60~90개 결과물 후보). 실제 인력/VRAM/비용에 맞춰 축소 가능. 3~5명의 블라인드 평가로 스타일 일치/제품 보존/자연스러움의 등급 평가. 실험 결과 측정 전까지 어떤 개선 수치도 작성하지 않는다.
+
+[재현성 검증]
+- 기본 `pytest` 통과, `ruff` 또는 설정한 linter, import/package build, `git diff --check`.
+- `scripts/smoke_data.py` 또는 실제 동등 명령, `scripts/smoke_clip.py`, `scripts/demo_smoke.py`의 CPU 검증을 실제로 수행.
+- CUDA/model 실험은 예산 사용 사전 승인 후에만 실행하며 비용과 시간 기록.
+- `requirements`/`pyproject` 환경과 모델 ID/revision, adapter SHA, seed, config, data split manifest ID, image metadata를 결과마다 기록.
+- 동료가 컴퓨터를 바꿔도 재현할 수 있게 `README.md`에 Python 설치, Mac M1 로컬 테스트, CUDA 실행, BG60K 파일 배치 경로, Qwen 캡션 실행, LoRA 학습, gallery index 생성, 검색 평가, Gradio 실행을 명령 단위로 구분.
+- 기여 저작권/데이터 이용허가/개인 이미지 취급·Git 제외·상업적 사용 미확인 한계를 기록.
+
+[완료 산출물]
+1. `results/final_verification.md`: 요구사항별 PASS / FAIL / NOT_RUN / BLOCKED, 명령, 실제 output 경로, 근거.
+2. `results/experiments/`: 실행한 실험의 config + metrics CSV/JSON + 예시 그림. 실행하지 않은 실험은 실행 계획과 별도 저장.
+3. `results/failure_cases.md`: 오류 유형·원인·개선책·대표 사례(근거가 있을 때만).
+4. `docs/TEAM_HANDOFF.md`: 네 담당자의 모듈/작업, 4주 일정 대비 실제 상태, 우선순위별 다음 작업.
+5. `README.md`: 처음 보는 팀원도 '무엇을 입력하고 무엇이 나오며 어떤 모델을 우리가 실제 학습했는지' 1분 이내 이해 가능하게 최신화.
+6. `PLANS.md`: 각 phase 최종 상태(완료·차단·보류)와 증거 정리.
+
+[엄격한 완료 기준]
+- 코드를 구현했고 CPU 테스트가 통과해도 **GPU 학습 자체를 하지 않았다면** '실제 Fine-tuning 완료'가 아니다.
+- 사용자가 평가 라벨을 만들지 않았는데 모델이 스타일 검색에서 개선됐다고 주장하지 말라.
+- 같은 모델이 만든 Qwen 캡션 및 CLIP cosine 점수를 human evaluation 정답으로 대체하지 말라.
+- 생성된 배경의 스타일 적합도 향상과 제품 픽셀 보존을 독립적으로 평가하라.
+- 하나라도 데이터/가중치/예산 조건 때문에 불가능하면 어떤 명령까지 실행했는지와 필요한 준비물을 정확히 보고하라. 성공처럼 보이는 mock 파일을 실제 제출 결과로 포장하지 마라.
+- 프로젝트 전체를 자동으로 리팩터링하거나 다른 모델로 교체하지 말라. 중요한 변경은 리스크와 대안을 비교한 후 승인받아라.
